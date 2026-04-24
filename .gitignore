@@ -1,7 +1,8 @@
 # Large files
 access.log
+access.log.zip
 NUSW-NB15_GT*.csv
-access.log
+logs.csv
 
 # Python
 __pycache__/
