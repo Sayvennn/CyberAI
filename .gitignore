@@ -1,19 +1,2 @@
-# Large files
+ml.ipynb
 access.log
-NUSW-NB15_GT*.csv
-access.log
-
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-
-# Virtual environments
-venv/
-env/
-
-# IDE
-.vscode/
-.idea/
