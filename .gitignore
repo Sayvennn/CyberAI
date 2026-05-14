@@ -3,6 +3,10 @@ access.log
 access.log.zip
 NUSW-NB15_GT*.csv
 logs.csv
+logDf.csv
+logsall.csv
+isolation_forest.pkl
+
 
 # Python
 __pycache__/
