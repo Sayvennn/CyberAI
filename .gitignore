@@ -6,6 +6,8 @@ logs.csv
 logDf.csv
 logsall.csv
 isolation_forest.pkl
+TraceX/isolation_forest_model.pkl
+isolation_forest_model2.pkl
 
 
 # Python
