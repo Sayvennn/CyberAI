@@ -1,0 +1,38 @@
+# Large files
+access.log
+access.log.zip
+NUSW-NB15_GT*.csv
+logs.csv
+logDf.csv
+logsall.csv
+isolation_forest.pkl
+
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+#APIs
+TraceX/Soc/config.py
+
+venv/
+__pycache__/
+*.log
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.onnx
+*.csv
+*.zip
