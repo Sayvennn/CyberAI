@@ -25,3 +25,14 @@ env/
 
 #APIs
 TraceX/Soc/config.py
+
+venv/
+__pycache__/
+*.log
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.onnx
+*.csv
+*.zip
