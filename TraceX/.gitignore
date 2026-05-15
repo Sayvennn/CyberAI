@@ -5,7 +5,7 @@ NUSW-NB15_GT*.csv
 logs.csv
 logDf.csv
 logsall.csv
-isolation_forest.pkl
+isolation_forest_model.pkl
 
 
 # Python
