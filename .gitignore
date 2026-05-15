@@ -22,3 +22,6 @@ env/
 # IDE
 .vscode/
 .idea/
+
+#APIs
+TraceX/Soc/config.py

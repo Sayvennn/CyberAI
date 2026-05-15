@@ -6,7 +6,7 @@ client = Cerebras(
   )
 
 completion = client.chat.completions.create(
-      messages=[{"role":"user","content":"Why is fast inference important?"}],
+      messages=[{"role":"user","content":"whats Man in the middle attack ?"}],
       model="llama3.1-8b",
       max_completion_tokens=1024,
       temperature=0.2,
