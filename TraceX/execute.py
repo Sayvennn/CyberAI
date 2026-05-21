@@ -3,51 +3,57 @@ from parsing import load_logs
 from model import predict_ensemble, scale_features
 from Soc.soc import analyze_logs
 import pandas as pd
-# from Soc.soc import df
+import json
+from llm import UseLLM
 
-def preparer_reponse_api(df_soc: pd.DataFrame, df_ml: pd.DataFrame) -> dict:
-    """
-    Combine les résultats du SOC et du ML pour générer le payload JSON de l'API.
-    """
+FICHIER_SORTIE_JSON="api_response.json"
 
-    df_soc["ml_score"] = df_ml["ml_score"]
-    df_soc["ml_anomaly"] = df_ml["ml_anomaly"]
-    
-    df_soc["global_alert"] = ((df_soc["score"] > 0) | (df_soc["ml_anomaly"] == 1)).astype(int)
-    alertes = df_soc[df_soc["global_alert"] == 1]
-
-    resultats_dict = alertes.to_dict(orient="records")
-    
-    # 5. Structure finale du payload de l'API
-    payload = {
-        "status": "success",
-        "total_logs_analyses": len(df_soc),
-        "total_alertes": len(alertes),
-        "data": resultats_dict
-    }
-    
-    return payload
 
 filepath = r"C:\Users\PC\Desktop\CyberAPI\TraceX\anomaly.log" #exemple
-print(f" Cauche 1 - SOC Analyse :")
+# filepath = r"C:\Users\PC\Desktop\CyberAPI\TraceX\test.log"
+# print(f" Cauche 1 - SOC Analyse :")
 df_logs=load_logs(filepath)[:100]
 results = analyze_logs(df_logs)
-print(f"Results SOC analyse : \n{results}")
-print(f"Results SOC analyse shape : {results.shape}")
+print (results)
+payload_soc={
+    "status": "success" if len(results) > 0 else "api request failed",
+    "total_logs_analyses": len(results),
+    "total_alertes": len(results),
+    "data": results.to_dict(orient="records") if isinstance(results, pd.DataFrame) else []
+}
+reponse_soc_json = json.dumps(payload_soc, indent=4)
+print(reponse_soc_json)
+
+
+#? cauche 2 - ML :
+
 print(f" Cauche 2 - ML :")
 X=build_features(df_logs).fillna(0)
 print(f"Features shape : {X.shape}")
 print(f"Features columns : {X.columns.tolist()}")
 X_scaled=scale_features(X).fillna(0)
 scores, predictions = predict_ensemble(X_scaled.values)
-# df_log_ml = pd.DataFrame({
-#     "soc_ana"
-#     "ml_score": scores,
-#     "ml_anomaly": predictions
-
 print(f"Scores : {scores}")
 print(f"Predictions : {predictions}")
+print("-- test ---")
+X["anomaly_score"] = scores
+X["prediction"] = predictions
+df_anomalies = X[X["prediction"] == 1]
+payload_ml = {
+    "status": "success" if not df_anomalies.empty else "no anomalies detected",
+    "total_logs_analyses": len(X),
+    "total_alertes": len(df_anomalies),
+    "data": df_anomalies.to_dict(orient="records")
+}
+json_output = json.dumps(payload_ml, indent=4)
+print(json_output)
 
+
+payload_global = {
+    "couche_soc": payload_soc, # Les alertes XSS, LFI...
+    "couche_ml": payload_ml    # Les anomalies d'Isolation Forest
+}
+print(UseLLM(payload_global))
 
 
 # score,pred=predict_ensemble(scale_features(X))

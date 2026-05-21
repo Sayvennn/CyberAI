@@ -3,7 +3,7 @@ from .rules_engine import RulesEngine
 from .risk_scorer import RiskScorer
 from .threat_intel import ThreatIntel
 
-LIMITES_ANALYSE = 10
+LIMITES_ANALYSE = 100
 
 def analyze_logs(
     df: pd.DataFrame,
@@ -47,7 +47,7 @@ def analyze_logs(
     if not detections.empty:
         print(detections[columns_to_show].head(top_n))
         return detections[columns_to_show]
-    print("Aucune attaque détectée. Essayez d'ajouter un test XSS dans vos logs.")
+    print("Aucune attaque détectée.")
     return []
 
 
